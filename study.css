@@ -1,0 +1,16 @@
+/* Cards shown while the desk is off: still boxes, one inside the other. Look at them and you get the rule. */
+#cards{position:absolute;inset:0;overflow:hidden;background:#0d0b09}
+.lit #cards,.lit .only-off,body:not(.lit) .only-lit,body:not(.lit) #lamp,body:not(.lit) #wall{display:none!important}
+.card{position:absolute;inset:0;padding:44px 64px}.card h1{font-weight:500;font-size:42px;line-height:1.15}.card .rule{font-size:26px;color:#cdbfae;margin-top:8px}.card .rule b{font-weight:500}
+.box{position:absolute;border-radius:12px;padding:18px 24px;border:2px solid var(--b);background:var(--f)}
+.box b,.cell b{display:block;font-weight:500;font-size:28px;line-height:1.2;color:var(--t,#f3eadf)}.box p{font-size:20px;line-height:1.4;margin-top:4px;color:#d5c8b8}
+.plain{--b:#5b5047;--f:#1c1814}.green{--b:#a6ca9b;--f:#1b2a1d;--t:#b9dcae}.blue{--b:#88c8e3;--f:#16242b;--t:#a9dbf0}.sand{--b:#e1b38c;--f:#33251a;--t:#f0c9a6}.ember{--b:#cf5a3a;--f:#3a1c13;--t:#f0957b}
+.card svg{z-index:1;position:absolute;left:0;top:0;width:1920px;height:984px;overflow:visible}
+.label{position:absolute;font-size:20px;line-height:1.4;color:#d5c8b8}.label b{display:block;font-weight:500;font-size:28px;line-height:1.2}
+/* Each part of the command, and each "what if", sits under the part of the picture it belongs to. */
+.command>div,.cases>div{position:absolute;font-size:20px;line-height:1.35;color:#d5c8b8}.command>div{top:650px;border-top:4px solid var(--b);padding-top:12px}.command p{margin-top:6px}
+.command code{display:block;font:500 28px/1.2 "Fira Mono",monospace;color:var(--t,#f3eadf);white-space:nowrap}
+.cases>div{top:826px}.cases b{display:block;font-weight:500;font-size:22px;color:#f3eadf;margin-bottom:4px}
+.cases kbd{font:500 20px "Fira Mono",monospace;padding:1px 9px 3px;border-radius:5px;background:#2c2621;box-shadow:inset 0 1px 0 #51473d,0 3px 0 #000}
+.columns{position:absolute;left:64px;right:64px;top:176px;bottom:52px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:28px}.col{border:2px solid var(--b);background:var(--f);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.col>b{font-weight:500;font-size:28px;color:var(--t)}.cell{background:#0d0b0999;border-radius:8px;padding:16px 18px;flex:1;max-height:190px}.cell b{font-size:24px}.cell p{font-size:20px;line-height:1.35;color:#d5c8b8;margin-top:4px}.cell small{display:block;font-size:18px;margin-top:8px;color:var(--t)}
