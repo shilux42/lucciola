@@ -22,7 +22,7 @@ Download this folder and open `index.html` in a browser. There is nothing to ins
 | `Esc` | goes to the hub, and back |
 
 On niri, `./open.sh` opens it full screen. It needs `jq` and Firefox.
-Bind a key to `./open.sh --toggle` to bring the desk to the front. It arrives turned off, showing the card to study, and the bar warms up. When you leave, the bar goes out and only the lights of whoever needs you stay on. Press the key again to turn it on, always from the hub; once more to get back what was there.
+Bind a key to `./open.sh --toggle` to bring the desk to the front. It arrives turned off, showing the card to study, and the bar warms up. When you leave, the bar goes out and only the lights of whoever needs you stay on. Press the key again to turn it on, always from the hub: cards rise from the bar like from a drawer, and drop back into it; once more to get back what was there.
 
 ## How it works
 

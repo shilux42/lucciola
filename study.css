@@ -1,6 +1,6 @@
 /* Cards shown while the desk is off: still boxes, one inside the other. Look at them and you get the rule. */
-#cards{position:absolute;inset:0;overflow:hidden;background:#0d0b09}
-.lit #cards,.lit .only-off,body:not(.lit) .only-lit,body:not(.lit) #lamp,body:not(.lit) #wall{display:none!important}
+#cards{isolation:isolate;position:absolute;inset:0;overflow:hidden;background:#0d0b09}
+.lit .only-off,body:not(.lit) .only-lit{display:none!important}
 .card{position:absolute;inset:0;padding:44px 64px}.card h1{font-weight:500;font-size:42px;line-height:1.15}.card .rule{font-size:26px;color:#cdbfae;margin-top:8px}.card .rule b{font-weight:500}
 .box{position:absolute;border-radius:12px;padding:18px 24px;border:2px solid var(--b);background:var(--f)}
 .box b,.cell b{display:block;font-weight:500;font-size:28px;line-height:1.2;color:var(--t,#f3eadf)}.box p{font-size:20px;line-height:1.4;margin-top:4px;color:#d5c8b8}

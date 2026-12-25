@@ -25,7 +25,7 @@ const CARDS=[{name:'Connections',html:`
 <div style="left:1588px;width:268px"><b>Read further up</b><kbd>Ctrl</kbd> <kbd>b</kbd> then <kbd>[</kbd><br>To go back: <kbd>q</kbd></div>
 </div>`},
 {name:'How to use it',html:`
-<h1>How to use the desk</h1><p class="rule">The <b>lamp</b> lights only what matters. The rest stays dim.</p>
+<h1>How to use the desk</h1><p class="rule"><b>Only what matters</b> lights up. The rest stays dim.</p>
 <div class="columns">${[
 ['Keys','#cf5a3a','#3a1c13','#f0957b',[['1, 2, 3…','Opens an assistant.'],['← →','Moves along the open windows.'],['Esc','Goes to the hub, and back.']]],
 ['Notepad','#e1b38c','#33251a','#f0c9a6',[['N','Goes to the sheet, which saves itself.'],['Light on','Something has not been read yet.'],['Drawer','At the bottom: what has been read.']]],

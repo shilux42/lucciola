@@ -18,7 +18,7 @@ if [ "$1" = --toggle ]; then
   if [ -n "$w" ] && [ "$focused" = "$w" ] && [ "$off" = true ]; then echo "KEY($(date +%s%3N))" > "$home/key.js"; exit 0; fi
   if [ -n "$w" ] && [ "$focused" = "$w" ]; then      # off again, then back what the desk was covering, then the keyboard where it was
     echo "KEY($(date +%s%3N),1)" > "$home/key.js"
-    [ -n "$(head -1 "$home/before" 2>/dev/null)" ] && sleep .8      # something will cover the desk: let the light go out first
+    [ -n "$(head -1 "$home/before" 2>/dev/null)" ] && sleep .8      # something will cover the desk: let the cards go back in the drawer first
     [ -s "$home/before" ] || niri msg action focus-window-previous
     [ -f "$home/before" ] && while read -r old; do [ -n "$old" ] && niri msg action focus-window --id "$old" 2>/dev/null; done < "$home/before"
     rm -f "$home/before"; exit 0

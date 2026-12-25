@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>lucciola</title>
 <!-- The desk. It reads config.js, cards.js and data.js from its own folder: no server, no open ports.
-     House rules: only keys, channel and lamp have depth; windows are flat. The lit window is the one with the keyboard. -->
+     House rules: the bar is a drawer and windows are its cards; only keys and channel have depth. The lit window is the one with the keyboard. -->
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:#0d0b09;color:#e9dfd2;font:18px/1.5 "Fira Sans",sans-serif}
@@ -11,13 +11,8 @@ button,input{all:unset;box-sizing:border-box}button{cursor:pointer}
 button:focus-visible{outline:2px solid #e9dfd2;outline-offset:-4px}
 body{display:grid;grid-template-rows:1fr 24px 72px}
 #stage{position:relative;display:flex;min-height:0;overflow:hidden}
-#wall{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s}
-.lit #wall{opacity:1}
-#lamp{position:absolute;left:50%;top:0;width:140px;height:235px;margin-left:-70px}
-#lamp:focus-visible{outline:none}#bulb{opacity:.25;transition:opacity .15s}.lit #bulb{opacity:1}
-.busy #lamp,.busy #wall{display:none}
-#lamp{z-index:1;pointer-events:none}
-.win{position:absolute;top:0;bottom:0;left:0;overflow:hidden;background:#110f0c;color:#94897c;transition:transform .2s cubic-bezier(.2,.8,.2,1),width .2s cubic-bezier(.2,.8,.2,1),background-color .12s,color .12s}
+#stage:focus{outline:none}
+.win{position:absolute;top:0;bottom:0;left:0;overflow:hidden;background:#110f0c;color:#94897c;border-radius:12px 12px 0 0;transition:transform .2s cubic-bezier(.2,.8,.2,1),width .2s cubic-bezier(.2,.8,.2,1),background-color .12s,color .12s}
 .win.home{z-index:2;box-shadow:1px 0 0 #060504,14px 0 24px -10px #000}.win.home.compact .head,.win.home.compact .content,.win.home.compact .prompt{padding-left:20px;padding-right:20px}
 .win.home.compact .head span{display:none}.win.home.compact .content,.win.home.compact .prompt{font-size:16px}
 .lead{color:inherit}.entry{margin-bottom:22px;max-width:74ch}.content .entry p{margin:2px 0 0}.entry b{font-weight:500}.entry .since{font-size:.85em;color:#a5988a}
@@ -59,29 +54,22 @@ body{display:grid;grid-template-rows:1fr 24px 72px}
 /* The keyboard arrives: the keys warm up one after the other, like a filament */
 .waking .key{animation:warm .55s ease-out backwards;animation-delay:calc(var(--n)*55ms)}
 @keyframes warm{0%{background:#0a0807;color:#4a4138;box-shadow:none}35%{background:#7a4a26;color:#ffe2b8;box-shadow:0 0 26px #ff9d4a66}55%{background:#3a2a1d;color:#c9b49b}}
-/* Turning off: the light closes towards the lamp, the filament glows a moment longer, then the card comes up */
-.leaving #stage{animation:shut .45s ease-in forwards}@keyframes shut{from{clip-path:circle(84% at 50% 158px)}to{clip-path:circle(0 at 50% 158px)}}
-body::after{content:'';position:fixed;z-index:9;pointer-events:none;left:calc(50% - 130px);top:28px;width:260px;height:260px;border-radius:50%;opacity:0;background:radial-gradient(#ffd79a,#cf5a3a66 18%,transparent 62%)}
-.note::after{left:calc(50% - 320px)}.ember::after{animation:ember .75s ease-out}@keyframes ember{0%{opacity:0}40%{opacity:1}100%{opacity:0;transform:scale(.25)}}
-#cards{animation:dawn .7s .15s ease-out backwards}@keyframes dawn{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){*,body::after{transition:none!important;animation:none!important}}
+/* The bar is the drawer of a filing cabinet: a card rises from it when opened and drops back when closed. "translate" adds to the place given by layout(). */
+.win{animation:rise .36s cubic-bezier(.16,.9,.3,1) backwards}@keyframes rise{from{translate:0 100%}}
+.win.fresh{transition:none}.win.filed{z-index:3;pointer-events:none;animation:file .28s cubic-bezier(.6,0,.9,.6) var(--wait,0ms) forwards}@keyframes file{to{translate:0 102%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Keyboard on another screen: this one goes dim, the lights stay on */
 .away .win.active{background:#13110e;color:#94897c}.away .win.active.active::before{box-shadow:none;background:color-mix(in srgb,var(--c) 45%,#110f0c)}
-.away #cable{stroke:#5a2a1c}.away.lit #wall{opacity:.25}.away #help,.away #clock{opacity:.6}
+.away #cable{stroke:#5a2a1c}.away #help,.away #clock{opacity:.6}
 </style><link rel="stylesheet" href="study.css"><link rel="stylesheet" href="notes.css"></head><body>
-<main id="stage"><canvas id="wall"></canvas>
-<button id="lamp"><svg viewBox="70 0 140 470" width="140" height="470" style="transform:scale(.5);transform-origin:50% 0" overflow="visible" fill="none">
-<path d="M140-20V158" stroke="#c04e30" stroke-width="8"/><path d="M124 152h32v22h14l8 62h-76l8-62h14Z" fill="#332c26"/><path d="M126 176l-6 58" stroke="#75685b" stroke-width="3"/>
-<g id="bulb"><path d="M118 238c0 24-20 42-20 78a42 42 0 0 0 84 0c0-36-20-54-20-78Z" fill="#ffd79a"/></g>
-<g stroke="#4a3f36" stroke-width="7"><path d="M98 238C58 280 62 372 140 408M182 238c40 42 36 134-42 170M140 238v170"/><path d="M70 318h140M96 238h88"/></g></svg></button>
-<div id="cards"></div></main>
+<main id="stage" tabindex="-1"><div id="cards"></div></main>
 <div id="channel"><svg><path id="cable"/></svg></div>
 <nav id="bar"></nav>
 <script src="config.js"></script><script src="text.js"></script><script src="cards.js"></script><script src="study.js"></script><script src="notes.js"></script>
 <script>
 const $=i=>document.getElementById(i),page=document.body;
 const WHO=CONFIG.assistants.map(([n,c,s])=>({n,c,s,a:0,v:[]}));
-document.documentElement.lang=T.lang;$('lamp').ariaLabel=T.lamp;let active=null,last=null;
+document.documentElement.lang=T.lang;let active=null,last=null;
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const hub=WHO[0];
 const GROUPS=[['working',T.working],['ready',T.ready],['later',T.later]];
@@ -123,7 +111,7 @@ function layout(){
     f.style.width=p.w+'px';f.style.transform='translateX('+p.x+'px)';f.classList.toggle('narrow',!wide[i]);
     if(wide[i])f.firstChild.style.width=p.w+'px';f.classList.toggle('active',p===active)});
   cable()}
-function focusOn(p,type=true){active=p||null;if(p&&p!==hub)last=p;page.classList.toggle('busy',!!p);lights();layout();if(p&&type)p.i.focus({preventScroll:true})}
+function focusOn(p,type=true){active=p||null;if(p&&p!==hub)last=p;lights();layout();if(p&&type)p.i.focus({preventScroll:true})}
 function bringFront(p){if(p!==hub)row=row.filter(q=>q!==p);if(p!==hub)row.push(p);focusOn(p)}
 function show(p){
   if(!hub.f&&p!==hub)show(hub);
@@ -134,9 +122,10 @@ function show(p){
     s.onsubmit=e=>e.preventDefault();
     d.append(t,c,s);const o=el('button','spine');o.append(el('b','',p.n),el('span','',p.s));
     f.append(d,o);f.onclick=()=>{if(active!==p&&p.f)focusOn(p)};
-    f.style.width='0px';f.style.transform='translateX('+$('stage').clientWidth+'px)';$('stage').append(f);fill(p);f.offsetWidth}
-  bringFront(p)}
-function shut(p){const i=row.indexOf(p);p.f.remove();p.f=null;row.splice(i,1);focusOn(active===p?row[Math.min(i,row.length-1)]||hub:active)}
+    f.classList.add('fresh');$('stage').append(f);fill(p)}
+  bringFront(p);p.f.offsetWidth;p.f.classList.remove('fresh')}
+function putBack(p,wait=0){const f=p.f;p.f=null;f.style.setProperty('--wait',wait+'ms');f.classList.add('filed');setTimeout(()=>f.remove(),calm.matches?0:wait+290)}
+function shut(p){const i=row.indexOf(p);putBack(p);row.splice(i,1);focusOn(active===p?row[Math.min(i,row.length-1)]||hub:active)}
 const step=v=>{const g=[hub,...row],k=g.indexOf(active)+v;if(active&&g[k])focusOn(g[k])};
 // Wheel or two fingers: move along the row. If the text under the mouse is longer than its window, scroll that instead.
 let push=0,lastAt=0;
@@ -153,15 +142,14 @@ const HELP=T.help(WHO.length),help=el('span','',HELP);help.id='help';help.classN
 const clock=el('time');clock.id='clock';$('bar').append(clock);
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function glow(name,ms){page.classList.remove(name);page.offsetWidth;page.classList.add(name);setTimeout(()=>page.classList.remove(name),ms)}
-function turnOff(){if(!page.classList.contains('lit')||page.classList.contains('leaving'))return;if(calm.matches)return dark();
-  page.classList.add('leaving');glow('ember',800);setTimeout(()=>{page.classList.remove('leaving');dark()},430)}
-function dark(){WHO.forEach(p=>{if(p.f){p.f.remove();p.f=null}});row=[];last=null;page.classList.remove('lit');focusOn(null);$('lamp').focus({preventScroll:true})}
+// Newest card first, the hub last. However many they are, all are back within about half a second: open.sh waits for it.
+function turnOff(){if(!page.classList.contains('lit'))return;const open=[...row].reverse();if(hub.f)open.push(hub);const gap=Math.min(80,280/open.length);
+  open.forEach((p,i)=>putBack(p,Math.round(i*gap)));row=[];last=null;page.classList.remove('lit');focusOn(null);$('stage').focus({preventScroll:true})}
 [[T.notes,()=>NOTE.toggle(),'light'],[T.lightUp,()=>lightUp(),'only-off'],[T.turnOff,turnOff,'only-lit'],[T.quit,()=>window.close(),'']].forEach(([t,f,c])=>{const b=el('button','key '+c,t);b.onclick=f;$('bar').append(b)});
-function lightUp(){if(page.classList.contains('lit'))return;page.classList.add('lit');lights();setTimeout(()=>{if(page.classList.contains('lit')&&!hub.f){const typing=document.activeElement===NOTE.sheet;show(hub);if(typing)NOTE.sheet.focus()}},450)}
-$('lamp').onclick=lightUp;
+function lightUp(){if(page.classList.contains('lit'))return;page.classList.add('lit');const typing=document.activeElement===NOTE.sheet;show(hub);if(typing)NOTE.sheet.focus()}
 // Keyboard. Plain arrows move along the row only when you are not typing; with Alt they always do.
 addEventListener('keydown',e=>{const k=e.key;if(e.ctrlKey||e.metaKey)return;
-  if(e.target===NOTE.sheet){if(k==='Escape'){e.preventDefault();NOTE.sheet.blur();(active?active.i:$('lamp')).focus({preventScroll:true})}return}   // in the notepad, keys type
+  if(e.target===NOTE.sheet){if(k==='Escape'){e.preventDefault();NOTE.sheet.blur();(active?active.i:$('stage')).focus({preventScroll:true})}return}   // in the notepad, keys type
   if(k==='n'||k==='N'){e.preventDefault();NOTE.show();return}
   if(!active){if(k==='Enter'||k===' '||WHO[k-1]){e.preventDefault();lightUp()}else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();STUDY.move(k==='ArrowLeft'?-1:1)}return}
   const empty=!active.i.value,scrolls=e.altKey||empty;
@@ -173,13 +161,9 @@ addEventListener('keydown',e=>{const k=e.key;if(e.ctrlKey||e.metaKey)return;
   else if(k==='Tab'){step(e.shiftKey?-1:1)}
   else return;e.preventDefault()});
 function tick(){clock.textContent=new Date().toLocaleTimeString(T.lang,{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,10000);setInterval(()=>WHO.forEach(fill),60000);
-function wall(){const c=$('wall'),w=c.width=c.clientWidth,h=c.height=c.clientHeight;if(!w)return;const g=c.getContext('2d'),im=g.createImageData(w,h),d=im.data,x0=w/2,y0=158;
-  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){const dx=x-x0,dy=y-y0,r=Math.hypot(dx,dy);let l=.62*Math.pow(48400/(r*r+48400),1.4);
-    if(r>45&&Math.abs(((Math.atan2(dy,dx)+7)%(Math.PI/4))-Math.PI/8)<.035)l*=.55;
-    d[i]=13+l*200+Math.random()-.5;d[i+1]=11+l*132+Math.random()-.5;d[i+2]=9+l*76+Math.random()-.5;d[i+3]=255}g.putImageData(im,0,0)}
-wall();addEventListener('resize',()=>{wall();layout()});
-$('lamp').focus({preventScroll:true});
-// The desk goes dim when the keyboard is elsewhere. It never turns on by itself: Enter, the lamp or a key does it.
+addEventListener('resize',layout);
+$('stage').focus({preventScroll:true});
+// The desk goes dim when the keyboard is elsewhere. It never turns on by itself: Enter or a key does it.
 STUDY.show(0);
 const here=()=>{const away=!document.hasFocus();if(!away&&page.classList.contains('away')&&!page.classList.contains('lit'))glow('waking',1600);page.classList.toggle('away',away)};
 [...$('bar').children].forEach((k,i)=>k.style.setProperty('--n',i));here();addEventListener('focus',here);addEventListener('blur',here);
