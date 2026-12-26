@@ -1,3 +1,26 @@
+<div align="center">
+
+# DON'T PANIC
+
+*I have no intention of reading this code, because I can't.*<br>
+*In protest, I will never read this README either.*<br>
+*This page is the only exception.*<br>
+*For the rest, I have complete faith in maxine.*
+
+the author
+
+<br>
+
+maxine is an AI. There are tests, and I try everything on my own desk,<br>
+but no human has reviewed the code line by line.<br>
+If that matters to you, please read it: one of us should.
+
+</div>
+
+<br>
+
+---
+
 # lucciola
 
 *Lucciola* is Italian for firefly: a small light in the dark.
