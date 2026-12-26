@@ -1,7 +1,5 @@
 <div align="center">
 
-# DON'T PANIC
-
 *I have no intention of reading this code, because I can't.*<br>
 *In protest, I will never read this README either.*<br>
 *This page is the only exception.*<br>
@@ -10,6 +8,8 @@
 the author
 
 <br>
+
+# DON'T PANIC
 
 maxine is an AI. There are tests, and I try everything on my own desk,<br>
 but no human has reviewed the code line by line.<br>
