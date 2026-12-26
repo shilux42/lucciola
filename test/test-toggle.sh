@@ -1,5 +1,5 @@
 #!/bin/bash
-# Tests of "open.sh --toggle" with a pretend niri: the keyboard goes to the desk and comes back. Needs jq.
+# Tests of "open.sh --toggle" and "--show" with a pretend niri: the keyboard goes to the desk and comes back. Needs jq.
 cd "$(dirname "$0")/.." || exit 1
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; export XDG_RUNTIME_DIR=$D PATH=$D/bin:$PATH F=$D; mkdir "$D/bin"
 cat > "$D/bin/niri" <<'N'
@@ -24,4 +24,8 @@ rm -f $D/lucciola/key.js; echo " (off)" > $D/state; echo 5 > $D/top; echo 1 > $D
 ./open.sh --toggle; ok "off: the second press turns it on and stays" "$(now) $(grep -c KEY $D/lucciola/key.js)" "9 9 1"
 truncate -s0 $D/state; ./open.sh --toggle; ok "on: the next press gives everything back" "$(now)" "1 5"
 ok "and tells the page to turn off" "$(grep -c ",1)" $D/lucciola/key.js)" "1"
+echo 5 > $D/top; echo 1 > $D/focus; ./open.sh --show; ok "show: the desk is in front, the keyboard stays" "$(now)" "1 9"
+./open.sh --show; ok "show again: nothing changes" "$(now)" "1 9"
+./open.sh --toggle; ./open.sh --toggle; ok "after show, the key gives back the document" "$(now)" "1 5"
+echo 5 > $D/focus; ./open.sh --show; ok "show while you work on that screen: it does not cover it" "$(now)" "5 5"
 echo "$n passed"

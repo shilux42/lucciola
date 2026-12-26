@@ -5,12 +5,25 @@
 #   LUCCIOLA_MINE    folder with your own config.js and cards.js
 #   LUCCIOLA_DATA    program that writes the real data: it gets "--follow <path of data.js>" and must stop when the window closes
 #   open.sh --toggle  brings the desk to the front with the keyboard, opening it if needed; again: if it is off it turns on, if it is on it turns off and what was there before comes back
+#   open.sh --show    brings the desk to the front without the keyboard, opening it if needed. If it is already in front, or you are working on that screen, nothing happens
 # Firefox runs with a separate profile, in memory: your everyday one is not touched.
 here=$(dirname "$(readlink -f "$0")"); name=${LUCCIOLA_NAME:-lucciola}
 screens=$(niri msg --json outputs | jq -r '[.[]|select(.logical)|.name]|sort_by(startswith("eDP"))[]'); screen=${LUCCIOLA_SCREEN:-$(head -1 <<<"$screens")}
 grep -qxF -- "$screen" <<<"$screens" || { echo "Screen $screen is not connected"; exit 1; }
 id() { niri msg --json windows | jq -r --arg n "$name" '[.[]|select(.app_id==$n)][0].id // empty'; }
 home=${XDG_RUNTIME_DIR:?}/$name
+in_front() { niri msg --json workspaces | jq -r --arg s "$screen" '.[]|select(.output==$s and .is_active).active_window_id // empty'; }
+if [ "$1" = --show ]; then
+  mkdir -p -m 700 "$home"; exec 9>"$home/toggle.lock"; flock -n 9 || exit 0
+  w=$(id); top=$(in_front); [ -n "$w" ] && [ "$top" = "$w" ] && exit 0
+  focused=$(niri msg --json focused-window | jq -r '.id // empty'); [ -n "$focused" ] && [ "$focused" = "$top" ] && exit 0
+  from=$(niri msg --json workspaces | jq -r '.[]|select(.is_focused).output // empty')
+  printf '%s\n' "$top" "$focused" > "$home/before"      # so the key can give everything back
+  [ -n "$w" ] || { "$(readlink -f "$0")" 9>&- || exit 1; w=$(id); }
+  niri msg action focus-window --id "$w"
+  if [ -n "$focused" ]; then niri msg action focus-window --id "$focused"; elif [ -n "$from" ]; then niri msg action focus-monitor "$from"; fi
+  exit 0
+fi
 if [ "$1" = --toggle ]; then
   mkdir -p -m 700 "$home"; exec 9>"$home/toggle.lock"; flock -n 9 || exit 0      # a second press while it is still opening
   focused=$(niri msg --json focused-window | jq -r '.id // empty'); w=$(id)
@@ -23,7 +36,7 @@ if [ "$1" = --toggle ]; then
     [ -f "$home/before" ] && while read -r old; do [ -n "$old" ] && niri msg action focus-window --id "$old" 2>/dev/null; done < "$home/before"
     rm -f "$home/before"; exit 0
   fi
-  covered=$(niri msg --json workspaces | jq -r --arg s "$screen" '.[]|select(.output==$s and .is_active).active_window_id // empty')
+  covered=$(in_front); [ -n "$w" ] && [ "$covered" = "$w" ] && covered=$(head -1 "$home/before" 2>/dev/null)      # already in front: remember what it covered then
   printf '%s\n' "${covered#"$w"}" "$focused" > "$home/before"
   [ -n "$w" ] || { "$(readlink -f "$0")" 9>&- || exit 1; w=$(id); }
   niri msg action focus-window --id "$w"; exit 0

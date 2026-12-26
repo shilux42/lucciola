@@ -23,6 +23,7 @@ Download this folder and open `index.html` in a browser. There is nothing to ins
 
 On niri, `./open.sh` opens it full screen. It needs `jq` and Firefox.
 Bind a key to `./open.sh --toggle` to bring the desk to the front. It arrives turned off, showing the card to study, and the bar warms up. When you leave, the bar goes out and only the lights of whoever needs you stay on. Press the key again to turn it on, always from the hub: cards rise from the bar like from a drawer, and drop back into it; once more to get back what was there.
+`./open.sh --show` brings it to the front and leaves the keyboard where it is, for example when a program of yours wants to show it.
 
 ## How it works
 
